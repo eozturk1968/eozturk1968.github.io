@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://eozturk1968.github.io/assets/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,34 +30,64 @@
 </aside>
 <main id="main">
 <h1>Projects</h1>
-<article class="project">
+<article class="project fe">
     <h2>Biopotential front-end</h2>
-    <p class="lead">A complete analog signal chain designed for muscle and brain signals, from the first amplifier to a 16-bit digital output. I built it from individual parts and measured it stage by stage.</p>
-    <ol class="flow five">
-      <li><b>Amplify</b><span>INA333 instrumentation amplifier. Measured gain: 9.2</span></li>
-      <li><b>High-pass</b><span>16 Hz. Removes slow drift from the electrodes</span></li>
-      <li><b>Gain</b><span>LMC6482 op-amp stage. Measured gain: 80</span></li>
-      <li><b>Low-pass</b><span>160 Hz. Cuts high-frequency noise</span></li>
-      <li><b>Convert</b><span>ADS1115, 16-bit. Read by an Arduino over I2C</span></li>
-    </ol>
-    <div class="story">
-      <div>
-        <h3>Results</h3>
-        <ul>
-          <li>Total gain of about 740 on the first build (9.2 times 80)</li>
-          <li>Buffered mid-supply reference measured at 1.64 V, against a 1.65 V target</li>
-          <li>Noise cut from about 18 mV to 0.6 mV after I traced it to a floating reference input</li>
-          <li>I2C traffic decoded and checked with a logic analyzer</li>
-        </ul>
-        <h3>Hardest fault</h3>
-        <p>The op-amp output was stuck at 3.3 V. Its negative input read 1.5 V, which only made sense if a 100 kOhm path was pulling it to ground. That led me to a filter connected to the wrong pin.</p>
-        <p><a href="https://github.com/eozturk1968/eeg-frontend">Measurements, notes and firmware on GitHub</a></p>
-      </div>
-      <figure>
-        <img src="assets/logic-capture.png" width="943" height="470" loading="lazy" alt="PulseView logic analyzer capture showing decoded I2C traffic to address 48">
-        <figcaption>My logic analyzer capture of the Arduino reading the converter at address 0x48.</figcaption>
-      </figure>
+    <p class="lead">A two-stage differential amplifier for surface biosignals, built from component level on a single 3.3&nbsp;V supply. Designed for EMG, ECG and EEG.</p>
+
+    <figure class="diagram scroll">
+      <svg viewBox="0 0 960 250" role="img" aria-label="Signal chain block diagram: electrodes, INA333 with gain 9.2, 16 Hz high-pass, LMC6482 stage with gain 80, 160 Hz low-pass, ADS1115 16-bit converter, Arduino. A buffered 1.65 V reference feeds every stage and the reference electrode.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a2140"/></marker></defs>
+        <g font-family="inherit" text-anchor="middle">
+          <g class="blk"><rect x="8" y="62" width="104" height="66" rx="6"/><text x="60" y="90" class="t">Electrodes</text><text x="60" y="110" class="s">IN+ / IN&minus;</text></g>
+          <g class="blk hi"><rect x="142" y="62" width="116" height="66" rx="6"/><text x="200" y="90" class="t">INA333</text><text x="200" y="110" class="s">G = 9.2</text></g>
+          <g class="blk"><rect x="288" y="62" width="112" height="66" rx="6"/><text x="344" y="90" class="t">High-pass</text><text x="344" y="110" class="s">f&#8202;c &asymp; 16 Hz</text></g>
+          <g class="blk hi"><rect x="430" y="62" width="130" height="66" rx="6"/><text x="495" y="90" class="t">LMC6482</text><text x="495" y="110" class="s">G = 80</text></g>
+          <g class="blk"><rect x="590" y="62" width="112" height="66" rx="6"/><text x="646" y="90" class="t">Low-pass</text><text x="646" y="110" class="s">f&#8202;c &asymp; 160 Hz</text></g>
+          <g class="blk"><rect x="732" y="62" width="112" height="66" rx="6"/><text x="788" y="90" class="t">ADS1115</text><text x="788" y="110" class="s">16-bit, 860 SPS</text></g>
+          <g class="blk"><rect x="868" y="62" width="84" height="66" rx="6"/><text x="910" y="90" class="t">MCU</text><text x="910" y="110" class="s">I2C &rarr; USB</text></g>
+          <g class="wire" marker-end="url(#ar)"><path d="M112 95H140"/><path d="M258 95H286"/><path d="M400 95H428"/><path d="M560 95H588"/><path d="M702 95H730"/><path d="M844 95H866"/></g>
+          <text x="200" y="40" class="s">Stage 1</text><text x="495" y="40" class="s">Stage 2</text>
+          <g class="ref"><path d="M60 128V170H788V128"/><path d="M200 128V170M344 128V170M495 128V170"/><path d="M495 170V192"/></g>
+          <g class="blk rb"><rect x="415" y="192" width="160" height="50" rx="6"/><text x="495" y="214" class="t sm">VREF buffer</text><text x="495" y="232" class="s">1.65 V mid-rail</text></g>
+          <text x="60" y="190" class="s" text-anchor="start">10 k&Omega; to reference electrode</text>
+          <text x="802" y="162" class="s" text-anchor="start">AIN3</text>
+        </g>
+      </svg>
+      <figcaption>Signal path. Dashed: the buffered 1.65&nbsp;V reference shared by the INA reference pin, filter bias, gain network, converter and reference electrode.</figcaption>
+    </figure>
+
+    <h3>Specifications</h3>
+    <table class="spec">
+      <tr><th>Architecture</th><td>Two-stage differential front end, single 3.3&nbsp;V analog supply, buffered mid-rail reference</td></tr>
+      <tr><th>Stage 1</th><td>INA333 instrumentation amplifier, G&nbsp;=&nbsp;9.2 (measured)</td></tr>
+      <tr><th>Stage 2</th><td>LMC6482 non-inverting, G&nbsp;=&nbsp;1&nbsp;+&nbsp;1&nbsp;M&Omega;/10&nbsp;k&Omega;&nbsp;=&nbsp;101 designed, 80 measured on the first build</td></tr>
+      <tr><th>Passband</th><td>15.9&nbsp;Hz high-pass (1&nbsp;M&Omega;, 10&nbsp;nF) to 159&nbsp;Hz low-pass (100&nbsp;k&Omega;, 10&nbsp;nF), first order</td></tr>
+      <tr><th>Total gain</th><td>&asymp;&nbsp;740 (measured on the first build, 9.2&nbsp;&times;&nbsp;80)</td></tr>
+      <tr><th>Converter</th><td>ADS1115, 16-bit, &plusmn;4.096&nbsp;V range (125&nbsp;&micro;V per step), 860 samples/s, read differentially against the reference</td></tr>
+      <tr><th>Interface</th><td>I2C at address 0x48 to an Arduino Uno, USB serial at 115200&nbsp;baud</td></tr>
+      <tr><th>Safety</th><td>Host on battery only while electrodes are attached; 10&nbsp;k&Omega; series resistor on the reference electrode</td></tr>
+    </table>
+
+    <h3>Design decisions</h3>
+    <div class="why">
+      <div><h4>Low first-stage gain</h4><p>Electrode DC offsets can reach hundreds of millivolts. Keeping stage 1 near 10 stops the INA from saturating on 3.3&nbsp;V, and the high-pass strips the offset before the high-gain stage.</p></div>
+      <div><h4>Buffered mid-rail reference</h4><p>On a single supply, bipolar biosignals ride on 1.65&nbsp;V. An op-amp buffer gives every stage the same low-impedance reference instead of a loaded divider.</p></div>
+      <div><h4>Differential conversion</h4><p>The converter measures the output against the reference itself, so slow drift in the reference cancels instead of showing up as signal.</p></div>
     </div>
+
+    <h3>Tests and fixes</h3>
+    <ol class="log">
+      <li><b>I2C link</b><span>Decoded the bus with a logic analyzer: config poll, then a conversion read of 0x44AA (17578 counts = 3.30&nbsp;V), matching the multimeter.</span><em class="ok">Verified</em></li>
+      <li><b>18&nbsp;mV RMS baseline noise</b><span>Root cause: the converter&rsquo;s reference input was floating, drifting between 1.78 and 1.80&nbsp;V. Rerouted the reference onto a dedicated bus; it now holds 1.61&ndash;1.62&nbsp;V and baseline noise fell to 0.6&nbsp;mV RMS, 30&times; lower.</span><em class="ok">Fixed</em></li>
+      <li><b>Open electrode lead</b><span>Continuity tests found a break in the IN&minus; lead. Replaced it and re-verified the path.</span><em class="ok">Fixed</em></li>
+      <li><b>Op-amp stuck at 3.3&nbsp;V</b><span>The inverting input read 1.5&nbsp;V, which only fit a 100&nbsp;k&Omega; path to ground. That pointed to the low-pass filter sitting on the wrong op-amp pin.</span><em class="ok">Fixed</em></li>
+    </ol>
+
+    <figure class="cap">
+      <img src="assets/logic-capture.png" width="943" height="470" loading="lazy" alt="PulseView logic analyzer capture showing decoded I2C traffic to address 48">
+      <figcaption>PulseView decode of the ADS1115 at 0x48: config register poll, then the conversion read.</figcaption>
+    </figure>
+    <p class="fe-link"><a href="https://github.com/eozturk1968/eeg-frontend">Measurements, build notes and firmware on GitHub</a></p>
   </article>
 
   <article class="project">
