@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects | Erdinc Ozturk</title>
+<meta name="claude:search" content="Personal website of Erdinc Ozturk, an electrical engineering student at the University of Tennessee, Knoxville. Home, about, research and projects pages, with a resume download. Clean white pages under a banner of a planet in space.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projects by Erdinc Ozturk: a biopotential front-end, the Sub-Agents desktop app, and an EEG pipeline.">
+<meta property="og:title" content="Projects | Erdinc Ozturk">
+<meta property="og:description" content="Projects by Erdinc Ozturk: a biopotential front-end, the Sub-Agents desktop app, and an EEG pipeline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eozturk1968.github.io/projects.html">
+<meta property="og:image" content="https://eozturk1968.github.io/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html"><img src="assets/icon.svg" width="34" height="34" alt="">Erdinc Ozturk</a>
+  <nav aria-label="Main"><ul><li><a href="about.html">About</a></li><li><a href="research.html">Research</a></li><li><a href="projects.html" aria-current=page>Projects</a></li><li><a href="Erdinc_Ozturk_Resume.pdf">Resume</a></li></ul></nav>
+</div></header>
+<div class="wrap with-side">
+<aside>
+  <div class="avatar" aria-hidden="true"></div>
+  <p class="who">Erdinc Ozturk</p>
+  <p>Electrical engineering student at the University of Tennessee, Knoxville</p>
+  <ul><li>Knoxville, TN</li><li><a href="mailto:eozturk@vols.utk.edu">Email</a></li><li><a href="https://www.linkedin.com/in/erdinc-ozturk-4ba561315/">LinkedIn</a></li><li><a href="https://github.com/eozturk1968">GitHub</a></li><li><a href="Erdinc_Ozturk_Resume.pdf">Resume (PDF)</a></li></ul>
+</aside>
+<main id="main">
+<h1>Projects</h1>
+<article class="project bench">
+    <img src="assets/breadboard.jpg" width="1100" height="1467" loading="lazy" alt="Arduino Uno wired to a breadboard holding the ADS1115 converter and the INA333 amplifier">
+    <div>
+      <h2>Biopotential front-end</h2>
+      <p class="lead">A single-channel circuit for reading muscle and brain signals, built and checked one stage at a time.</p>
+      <dl>
+        <div><dt>Convert</dt><dd>ADS1115 16-bit converter, read by an Arduino over I2C. I checked the messages at register level with a logic analyzer.</dd></div>
+        <div><dt>Amplify</dt><dd>INA333 instrumentation amplifier. A 16 mV input gave 147 mV out, a gain of about 9.2.</dd></div>
+        <div><dt>Next</dt><dd>Filters, then a first recording from forearm electrodes.</dd></div>
+      </dl>
+      <img class="capture" src="assets/logic-capture.png" width="943" height="470" loading="lazy" alt="PulseView logic analyzer capture showing decoded I2C traffic to address 48">
+      <p><a href="https://github.com/eozturk1968/eeg-frontend">Build notes and firmware on GitHub</a></p>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="side">
+      <div>
+        <h2>Sub-Agents</h2>
+        <p class="lead">A desktop app for building teams of AI models. You drag models onto a canvas, and a leader hands work to the others.</p>
+      </div>
+      <div>
+        <p>Teams can be several levels deep, and each model runs in its own company's tool: Claude Code, Codex, Antigravity or Hermes. Users don't need a terminal. Installers are available for macOS and Windows.</p>
+        <p><a href="https://github.com/eozturk1968/sub-agents/releases">Download it from GitHub</a></p>
+      </div>
+    </div>
+    <img src="assets/sub-agents.jpg" width="1800" height="1125" loading="lazy" alt="The Sub-Agents canvas: a leader model connected to three sub-agents, with notes and drawings around them">
+  </article>
+
+  <article class="project side">
+    <div>
+      <h2>Neuro-pipeline</h2>
+      <p class="lead">Command-line EEG analysis in Python, using MNE.</p>
+    </div>
+    <div>
+      <p>Separate scripts filter the recording, reject bad segments, extract the P300 brain response, and measure power by frequency over time.</p>
+      <p><a href="https://github.com/eozturk1968/neuro-pipeline">Code on GitHub</a></p>
+    </div>
+  </article>
+
+</main>
+</div>
+<footer><div class="wrap">
+  <ul><li><a href="mailto:eozturk@vols.utk.edu">eozturk@vols.utk.edu</a></li><li><a href="https://www.linkedin.com/in/erdinc-ozturk-4ba561315/">LinkedIn</a></li><li><a href="https://github.com/eozturk1968">GitHub</a></li><li><a href="Erdinc_Ozturk_Resume.pdf">Resume (PDF)</a></li></ul>
+  <p>© 2026 Erdinc Ozturk</p>
+</div></footer>
+</body>
+</html>

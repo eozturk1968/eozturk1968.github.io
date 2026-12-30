@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research | Erdinc Ozturk</title>
+<meta name="claude:search" content="Personal website of Erdinc Ozturk, an electrical engineering student at the University of Tennessee, Knoxville. Home, about, research and projects pages, with a resume download. Clean white pages under a banner of a planet in space.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research by Erdinc Ozturk: Neuromorphic ARENA at Oak Ridge National Laboratory, brain imaging, and computer vision.">
+<meta property="og:title" content="Research | Erdinc Ozturk">
+<meta property="og:description" content="Research by Erdinc Ozturk: Neuromorphic ARENA at Oak Ridge National Laboratory, brain imaging, and computer vision.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eozturk1968.github.io/research.html">
+<meta property="og:image" content="https://eozturk1968.github.io/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html"><img src="assets/icon.svg" width="34" height="34" alt="">Erdinc Ozturk</a>
+  <nav aria-label="Main"><ul><li><a href="about.html">About</a></li><li><a href="research.html" aria-current=page>Research</a></li><li><a href="projects.html">Projects</a></li><li><a href="Erdinc_Ozturk_Resume.pdf">Resume</a></li></ul></nav>
+</div></header>
+<div class="wrap with-side">
+<aside>
+  <div class="avatar" aria-hidden="true"></div>
+  <p class="who">Erdinc Ozturk</p>
+  <p>Electrical engineering student at the University of Tennessee, Knoxville</p>
+  <ul><li>Knoxville, TN</li><li><a href="mailto:eozturk@vols.utk.edu">Email</a></li><li><a href="https://www.linkedin.com/in/erdinc-ozturk-4ba561315/">LinkedIn</a></li><li><a href="https://github.com/eozturk1968">GitHub</a></li><li><a href="Erdinc_Ozturk_Resume.pdf">Resume (PDF)</a></li></ul>
+</aside>
+<main id="main">
+<h1>Research</h1>
+<article class="arena">
+    <div class="side">
+      <div>
+        <h2>Neuromorphic ARENA</h2>
+        <p class="meta">Oak Ridge National Laboratory (DOE)<br>SULI Research Intern, May to September 2026<br>Mentor: Dr. Aaron Young</p>
+      </div>
+      <div>
+        <p class="lead">Which brain-inspired processor is best for a given job? It's hard to say, because every training tool saves its results in a different format, often without the settings or code behind them.</p>
+        <p>Neuromorphic ARENA is a Python platform that puts those results in one format and ranks them on one leaderboard. It also keeps the trained networks. Training one for a larger application can take 5 to 8 hours, so reusing it saves real time.</p>
+      </div>
+    </div>
+
+    <ol class="flow">
+      <li><b>Train</b><span>Three tools produce spiking neural networks: Runner, SnakeRoom Cluster and DEFFE.</span></li>
+      <li class="mine"><b>Import</b><span>One importer per tool converts its output and checks it against a shared schema.</span></li>
+      <li><b>Store</b><span>Networks and settings are saved once each. Results go into Parquet files.</span></li>
+      <li class="mine"><b>Rank</b><span>The leaderboard filters by application, processor or algorithm and sorts by score.</span></li>
+    </ol>
+    <p class="key">Blue marks the parts I built. I also wrote the command-line tool that runs them.</p>
+
+    <div class="side story">
+      <div>
+        <h3>The hardest problem</h3>
+        <p>I was asked to connect SnakeRoom Cluster, a distributed training system that neither my mentor nor I had used. I went to UTK to learn it from Dr. James Plank and his students, who built it.</p>
+        <p>Its importer was attaching the same network to several different results, so the leaderboard would have been wrong. I read the source, tested imports run by run, and traced it to two bugs. I fixed both and wrote a report so the next person doesn't start from zero.</p>
+      </div>
+      <div>
+        <h3>A design choice I proposed</h3>
+        <p>The first plan for storage was Apache Iceberg. I suggested naming each file by the MD5 hash of its contents instead.</p>
+        <p>Identical networks are then stored only once, and every result links to the exact files that produced it. My mentor built most of the storage layer around this idea.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>What each result records</h3>
+        <ul>
+          <li>Training, validation and testing scores</li>
+          <li>Network size and training time</li>
+          <li>The exact settings and Git commit, so a result can be traced to the code that made it</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What real data taught me</h3>
+        <ul>
+          <li>Schemas change, so old results have to stay readable.</li>
+          <li>Missing fields should be caught at import, not found later on the leaderboard.</li>
+          <li>Scores only compare fairly when training time is recorded too.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What comes next</h3>
+        <ul>
+          <li>Compare more processors, with equal training time and repeated runs</li>
+          <li>Track results by training run, so repeats don't skew the ranking</li>
+          <li>Add versions to the schema</li>
+        </ul>
+      </div>
+    </div>
+
+    <dl class="pubs">
+      <div><dt>Paper</dt><dd>"Neuromorphic ARENA: A Unified Platform for Storing, Tracking, and Ranking Neuromorphic Architecture Experiments." E. Ozturk, A. Young, et al. Submitted to IEEE ISQED 2027, under review.</dd></div>
+      <div><dt>Poster</dt><dd>Ozturk, Miniskar, Young. ORNL Software and Data Expo and DOE SULI Symposium, August 2026. UTK Discovery Day, September 2026.</dd></div>
+    </dl>
+  </article>
+
+  <h2 class="more">Other research</h2>
+  <div class="roles">
+    <article>
+      <h3>Brain imaging and attention</h3>
+      <p class="meta">Psychology and Neuroscience, UTK, with Dr. Aaron Buss<br>May 2025 to January 2026</p>
+      <p>Set up EEG and fNIRS equipment and ran recording sessions for a study of brain development in children. Helped collect and preprocess data from more than 50 participants.</p>
+      <p>I also designed my own fNIRS study of how the brain handles competing visual features, and wrote the proposal for it. The study hasn't been run.</p>
+    </article>
+    <article>
+      <h3>Computer vision data</h3>
+      <p class="meta">EECS, UTK, with Dr. Hector Santos-Villalobos<br>2026 to present</p>
+      <p>Annotate the images used to train and evaluate computer vision models. This is a funded position.</p>
+    </article>
+    <article>
+      <h3>Neuromorphic hardware</h3>
+      <p class="meta">TENN Lab, UTK, with Dr. Ahmedullah Aziz<br>March 2026 to present</p>
+      <p>Support testing and assembly of electronic systems, and review the research literature on neuromorphic hardware.</p>
+    </article>
+  </div>
+
+</main>
+</div>
+<footer><div class="wrap">
+  <ul><li><a href="mailto:eozturk@vols.utk.edu">eozturk@vols.utk.edu</a></li><li><a href="https://www.linkedin.com/in/erdinc-ozturk-4ba561315/">LinkedIn</a></li><li><a href="https://github.com/eozturk1968">GitHub</a></li><li><a href="Erdinc_Ozturk_Resume.pdf">Resume (PDF)</a></li></ul>
+  <p>© 2026 Erdinc Ozturk</p>
+</div></footer>
+</body>
+</html>
