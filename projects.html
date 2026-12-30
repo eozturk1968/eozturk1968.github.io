@@ -33,12 +33,13 @@
 <article class="project bench">
     <div>
       <h2>Biopotential front-end</h2>
-      <p class="lead">A single-channel circuit for reading muscle and brain signals, built and checked one stage at a time.</p>
+      <p class="lead">A four-stage circuit for reading muscle and brain signals, designed and built from scratch on a breadboard.</p>
       <dl>
-        <div><dt>Convert</dt><dd>ADS1115 16-bit converter, read by an Arduino over I2C. I checked the messages at register level with a logic analyzer.</dd></div>
-        <div><dt>Amplify</dt><dd>INA333 instrumentation amplifier. A 16 mV input gave 147 mV out, a gain of about 9.2.</dd></div>
-        <div><dt>Filter</dt><dd>In progress. I'm adding the op-amp stage on the breadboard now.</dd></div>
-        <div><dt>Next</dt><dd>A first recording from forearm electrodes.</dd></div>
+        <div><dt>Amplify</dt><dd>An INA333 amplifier with a measured gain of 9.2, then an LMC6482 op-amp stage with a gain of about 80. That's about 740 in total.</dd></div>
+        <div><dt>Filter</dt><dd>A 16 Hz high-pass removes electrode drift, and a 160 Hz low-pass cuts high-frequency noise.</dd></div>
+        <div><dt>Convert</dt><dd>ADS1115 16-bit converter, read by an Arduino over I2C and checked with a logic analyzer.</dd></div>
+        <div><dt>Debug</dt><dd>I traced about 18 mV of noise to a floating reference input. Fixing it cut the noise to 0.6 mV.</dd></div>
+        <div><dt>Now</dt><dd>I rebuilt the board with a cleaner layout and I'm working on getting the first muscle signal through it.</dd></div>
       </dl>
       <p><a href="https://github.com/eozturk1968/eeg-frontend">Photos, build notes and firmware on GitHub</a></p>
     </div>
