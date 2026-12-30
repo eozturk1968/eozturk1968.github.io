@@ -61,8 +61,9 @@ aside ul{list-style:none;padding:0;margin-top:16px}
 .more{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}.roles{margin-top:20px}.roles .meta{margin-bottom:10px}
 .project+.project{margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}.project h2{margin-bottom:8px}
 .project img{border-radius:12px;border:1px solid var(--line)}
-.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px 36px;align-items:start}
-.bench dl{margin-block:18px}.capture{margin-bottom:14px}
+.bench .capture{margin-top:6px}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 36px;align-items:start}
+.bench dl{margin-block:18px}
 .project .side>div+div,.project.side>div+div{margin-top:12px}.side+img{margin-top:22px}
 .about h2{font-size:1.4rem;margin:32px 0 8px}
 
