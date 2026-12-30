@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://eozturk1968.github.io/assets/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,20 +30,34 @@
 </aside>
 <main id="main">
 <h1>Projects</h1>
-<article class="project bench">
-    <div>
-      <h2>Biopotential front-end</h2>
-      <p class="lead">A four-stage circuit for reading muscle and brain signals, designed and built from scratch on a breadboard.</p>
-      <dl>
-        <div><dt>Amplify</dt><dd>An INA333 amplifier with a measured gain of 9.2, then an LMC6482 op-amp stage with a gain of about 80. That's about 740 in total.</dd></div>
-        <div><dt>Filter</dt><dd>A 16 Hz high-pass removes electrode drift, and a 160 Hz low-pass cuts high-frequency noise.</dd></div>
-        <div><dt>Convert</dt><dd>ADS1115 16-bit converter, read by an Arduino over I2C and checked with a logic analyzer.</dd></div>
-        <div><dt>Debug</dt><dd>I traced about 18 mV of noise to a floating reference input. Fixing it cut the noise to 0.6 mV.</dd></div>
-        <div><dt>Now</dt><dd>I rebuilt the board with a cleaner layout and I'm working on getting the first muscle signal through it.</dd></div>
-      </dl>
-      <p><a href="https://github.com/eozturk1968/eeg-frontend">Photos, build notes and firmware on GitHub</a></p>
+<article class="project">
+    <h2>Biopotential front-end</h2>
+    <p class="lead">A complete analog signal chain designed for muscle and brain signals, from the first amplifier to a 16-bit digital output. I built it from individual parts and measured it stage by stage.</p>
+    <ol class="flow five">
+      <li><b>Amplify</b><span>INA333 instrumentation amplifier. Measured gain: 9.2</span></li>
+      <li><b>High-pass</b><span>16 Hz. Removes slow drift from the electrodes</span></li>
+      <li><b>Gain</b><span>LMC6482 op-amp stage. Measured gain: 80</span></li>
+      <li><b>Low-pass</b><span>160 Hz. Cuts high-frequency noise</span></li>
+      <li><b>Convert</b><span>ADS1115, 16-bit. Read by an Arduino over I2C</span></li>
+    </ol>
+    <div class="story">
+      <div>
+        <h3>Results</h3>
+        <ul>
+          <li>Total gain of about 740 on the first build (9.2 times 80)</li>
+          <li>Buffered mid-supply reference measured at 1.64 V, against a 1.65 V target</li>
+          <li>Noise cut from about 18 mV to 0.6 mV after I traced it to a floating reference input</li>
+          <li>I2C traffic decoded and checked with a logic analyzer</li>
+        </ul>
+        <h3>Hardest fault</h3>
+        <p>The op-amp output was stuck at 3.3 V. Its negative input read 1.5 V, which only made sense if a 100 kOhm path was pulling it to ground. That led me to a filter connected to the wrong pin.</p>
+        <p><a href="https://github.com/eozturk1968/eeg-frontend">Measurements, notes and firmware on GitHub</a></p>
+      </div>
+      <figure>
+        <img src="assets/logic-capture.png" width="943" height="470" loading="lazy" alt="PulseView logic analyzer capture showing decoded I2C traffic to address 48">
+        <figcaption>My logic analyzer capture of the Arduino reading the converter at address 0x48.</figcaption>
+      </figure>
     </div>
-    <img class="capture" src="assets/logic-capture.png" width="943" height="470" loading="lazy" alt="PulseView logic analyzer capture showing decoded I2C traffic to address 48">
   </article>
 
   <article class="project">
